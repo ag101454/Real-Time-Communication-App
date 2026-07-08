@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 120 10% 3.9%;
+    --foreground: 120 10% 98%;
+    --card: 120 10% 5.9%;
+    --card-foreground: 120 10% 98%;
+    --popover: 120 10% 5.9%;
+    --popover-foreground: 120 10% 98%;
+    --primary: 82 80% 50%;
+    --primary-foreground: 120 10% 3.9%;
+    --secondary: 120 6% 10%;
+    --secondary-foreground: 120 10% 98%;
+    --muted: 120 4% 15.9%;
+    --muted-foreground: 120 5% 64.9%;
+    --accent: 142 76% 45%;
+    --accent-foreground: 120 10% 3.9%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 120 10% 98%;
+    --border: 120 4% 15.9%;
+    --input: 120 4% 15.9%;
+    --ring: 82 80% 50%;
+    --radius: 0.75rem;
+  }
+
+  .light {
+    --background: 120 30% 98%;
+    --foreground: 120 10% 3.9%;
+    --card: 120 30% 100%;
+    --card-foreground: 120 10% 3.9%;
+    --popover: 120 30% 100%;
+    --popover-foreground: 120 10% 3.9%;
+    --primary: 82 80% 40%;
+    --primary-foreground: 120 30% 98%;
+    --secondary: 120 20% 95%;
+    --secondary-foreground: 120 10% 10%;
+    --muted: 120 20% 95%;
+    --muted-foreground: 120 5% 45%;
+    --accent: 142 70% 40%;
+    --accent-foreground: 120 30% 98%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 120 30% 98%;
+    --border: 120 10% 90%;
+    --input: 120 10% 90%;
+    --ring: 82 80% 40%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+  code, pre, kbd, samp {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary via-lime-400 to-accent bg-clip-text text-transparent;
+  }
+  
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-xl border border-white/10 shadow-2xl;
+  }
+  
+  .glow-border {
+    @apply border border-primary/20 shadow-lg shadow-primary/10;
+  }
+  
+  .hover-glow {
+    @apply transition-all duration-300 hover:shadow-lg hover:shadow-primary/20 hover:border-primary/50;
+  }
+}
